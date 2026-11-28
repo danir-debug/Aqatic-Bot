@@ -153,7 +153,7 @@ class $modify(BotGJBaseGameLayer, GJBaseGameLayer) {
     }
 
     // Вызывается на каждый физический шаг
-    void processCommands(float dt) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         if (bot::isMainPlayLayer(this)) {
             if (bot::mode == bot::Mode::Play) {
                 while (bot::index < bot::macro.size() && bot::macro[bot::index].frame <= bot::frame) {
@@ -162,11 +162,11 @@ class $modify(BotGJBaseGameLayer, GJBaseGameLayer) {
                     GJBaseGameLayer::handleButton(a.down != 0, a.button, a.player1 != 0);
                 }
             }
-            GJBaseGameLayer::processCommands(dt);
+            GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
             bot::frame++;
             return;
         }
-        GJBaseGameLayer::processCommands(dt);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 };
 
