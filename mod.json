@@ -1,0 +1,30 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"id": "langit.aqaticbot",
+	"name": "Aqatic Bot",
+	"version": "v1.0.0",
+	"developer": "LANGIT",
+	"description": "Запись, сохранение и воспроизведение макросов + speedhack.",
+	"settings": {
+		"macro-name": {
+			"type": "string",
+			"name": "Имя макроса",
+			"description": "Имя файла для сохранения/загрузки (буквы, цифры, _ и -).",
+			"default": "macro"
+		},
+		"speed": {
+			"type": "float",
+			"name": "Speedhack",
+			"description": "Множитель скорости игры (1.0 = обычная).",
+			"default": 1.0,
+			"min": 0.1,
+			"max": 10.0
+		}
+	}
+}
